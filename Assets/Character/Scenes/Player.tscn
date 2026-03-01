@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://xmgfj7uqpoix"]
+
+[ext_resource type="Script" uid="uid://bo2mfiwhukw03" path="res://Assets/Character/Scripts/player.gd" id="1_hb1l7"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hvmab"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k4f7i"]
+
+[node name="Player" type="CharacterBody3D"]
+physics_interpolation_mode = 1
+collision_layer = 2
+collision_mask = 5
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+safe_margin = 0.171
+script = ExtResource("1_hb1l7")
+speed = 5.0
+acceleration = 10.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_hvmab")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_k4f7i")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66970015, -0.27994704)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 0.94997203, 0.31233492, 0, -0.31233492, 0.94997203, 0, 0.06924009, -0.100880265)
+current = true
+
+[node name="CarryObjectMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.023, 0.41524237, -0.76523453)
